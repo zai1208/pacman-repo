@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[zai1208] — Arch Linux Repository</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --border: #30363d;
+      --fg: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --green: #3fb950;
+    }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font: 15px/1.6 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      max-width: 780px;
+      margin: 3.5rem auto;
+      padding: 0 1.5rem;
+    }
+    h1 { color: var(--accent); margin-bottom: .25rem; }
+    h2 {
+      color: var(--fg);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: .35rem;
+      margin-top: 2.25rem;
+      font-size: 1.15rem;
+    }
+    .sub { color: var(--muted); margin-top: 0; }
+    pre {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem;
+      overflow-x: auto;
+      font-size: .9rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      font-size: .92rem;
+    }
+    th, td {
+      text-align: left;
+      padding: .65rem .75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: var(--muted); font-weight: 600; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .fpr { color: var(--green); font-size: .85rem; word-break: break-all; }
+  </style>
+</head>
+<body>
+  <h1>[zai1208]</h1>
+  <p class="sub">Signed Arch Linux x86_64 package repository for PWSS &amp; ZaiBrowser</p>
+
+  <h2>1. Trust Signing Key</h2>
+  <p class="fpr">Fingerprint: 1D62 1CE3 F6D5 54DC 3E6E 2551 B143 7E7D FC87 A9B4</p>
+  <pre>curl -sSL https://zain-khan.dev | sudo pacman-key --add -
+sudo pacman-key --lsign-key 1D621CE3F6D554DC3E6E2551B1437E7DFC87A9B4</pre>
+
+  <h2>2. Add Repository to /etc/pacman.conf</h2>
+  <pre>[zai1208]
+SigLevel = Required DatabaseOptional
+Server = https://zain-khan.dev</pre>
+
+  <h2>3. Install Packages</h2>
+  <pre>sudo pacman -Syu zaibrowser-bin pwss-core pwss-fetch-https pwss-browser-glow pwss-browser-qt6</pre>
+
+  <h2>Available Packages</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Package</th>
+        <th>Description</th>
+        <th>Source</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>zaibrowser-bin</strong></td>
+        <td>Chromium 159 with native <code>pwss://</code> Sovereign Verification Pipe</td>
+        <td><a href="https://github.com">pwss</a></td>
+      </tr>
+      <tr>
+        <td><strong>pwss-core</strong></td>
+        <td>Cryptographic PGP verification &amp; fingerprint gatekeeper</td>
+        <td><a href="https://github.com">pwss-core</a></td>
+      </tr>
+      <tr>
+        <td><strong>pwss-fetch-https</strong></td>
+        <td>3-tier sovereign handle resolver &amp; manifest fetcher</td>
+        <td><a href="https://github.com">pwss-fetch-https</a></td>
+      </tr>
+      <tr>
+        <td><strong>pwss-browser-glow</strong></td>
+        <td>Terminal Markdown client for <code>pwss://</code></td>
+        <td><a href="https://github.com">pwss-browser-glow</a></td>
+      </tr>
+      <tr>
+        <td><strong>pwss-browser-qt6</strong></td>
+        <td>Native Qt6 desktop client for <code>pwss://</code></td>
+        <td><a href="https://github.com">pwss-browser-qt6</a></td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>
