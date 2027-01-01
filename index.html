@@ -68,7 +68,7 @@ sudo pacman-key --lsign-key 1D621CE3F6D554DC3E6E2551B1437E7DFC87A9B4</pre>
   <h2>2. Add Repository to /etc/pacman.conf</h2>
   <pre>[zai1208]
 SigLevel = Required DatabaseOptional
-Server = https://zain-khan.dev</pre>
+Server = https://pacman.zain-khan.dev/$arch</pre>
 
   <h2>3. Install Packages</h2>
   <pre>sudo pacman -Syu zaibrowser-bin pwss-core pwss-fetch-https pwss-browser-glow pwss-browser-qt6</pre>
