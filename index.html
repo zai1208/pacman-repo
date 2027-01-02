@@ -110,5 +110,12 @@ Server = https://pacman.zain-khan.dev/$arch</pre>
       </tr>
     </tbody>
   </table>
+  <script>
+document.querySelectorAll('pre').forEach(b => {
+  const btn = Object.assign(document.createElement('button'), {textContent: 'Copy', style: 'float:right'});
+  btn.onclick = () => navigator.clipboard.writeText(b.innerText.replace(/^Copy\n?/, ''));
+  b.prepend(btn);
+});
+</script>
 </body>
 </html>
